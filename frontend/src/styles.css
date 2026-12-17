@@ -1,0 +1,50 @@
+:root { --app-bg: #f3f6fb; --ink-soft: rgba(15, 60, 90, .07); }
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: var(--app-bg); font-family: 'Cairo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.page-bg { min-height: 100vh; background: linear-gradient(160deg, #e6fffa 0%, #f3f6fb 38%, #f3f6fb 100%); }
+
+/* header */
+.app-header { position: sticky; top: 0; z-index: 20; height: 64px; backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, .86); border-bottom: 1px solid var(--ink-soft); }
+
+/* cards (same feel as the full product) */
+.soft-card { border: 1px solid var(--ink-soft); box-shadow: 0 6px 24px -14px rgba(15, 60, 90, .35); background: white; }
+.step-no { width: 26px; height: 26px; border-radius: 9px; display: inline-grid; place-items: center; font-weight: 800; font-size: 13px;
+  color: white; background: linear-gradient(135deg, #14b8a6, #0e7490); flex-shrink: 0; }
+
+/* clinic + doctor pickers */
+.pick { border: 1.5px solid #e5e9f0; border-radius: 18px; background: white; cursor: pointer; text-align: start; width: 100%;
+  transition: border-color .15s, box-shadow .15s, transform .15s; font: inherit; color: inherit; }
+.pick:hover { border-color: var(--mantine-color-teal-4); transform: translateY(-2px); box-shadow: 0 12px 26px -16px rgba(15, 60, 90, .45); }
+.pick[data-active='true'] { border-color: var(--mantine-color-teal-6); box-shadow: 0 0 0 3px rgba(20, 184, 166, .16), 0 12px 26px -16px rgba(15, 60, 90, .45);
+  background: linear-gradient(180deg, #f0fdfa, white 70%); }
+.pick:focus-visible { outline: 2px solid var(--mantine-color-teal-6); outline-offset: 2px; }
+
+/* 14-day strip */
+.day { min-width: 0; padding: 8px 2px 7px; border-radius: 16px; text-align: center; background: white; border: 1px solid #e5e9f0;
+  cursor: pointer; transition: all .12s; font: inherit; color: inherit; }
+.day:hover:not(:disabled) { border-color: var(--mantine-color-teal-4); }
+.day[data-today='true'] { border: 2px solid #14b8a6; }
+.day[data-active='true'] { background: linear-gradient(135deg, #14b8a6, #0e7490); color: white; border-color: transparent;
+  box-shadow: 0 10px 22px -12px rgba(14, 116, 144, .8); }
+.day:disabled { cursor: not-allowed; background: #f8fafc; color: var(--mantine-color-gray-5); }
+
+/* slot grid */
+.slot { border-radius: 12px; padding: 7px 2px 6px; text-align: center; font-weight: 700; user-select: none; position: relative;
+  border: 1px solid var(--mantine-color-gray-3); background: white; transition: all .12s; font: inherit; color: inherit; line-height: 1.15; width: 100%; }
+.slot small { font-size: 10px; font-weight: 600; opacity: .7; margin-inline-start: 2px; }
+.slot.free { cursor: pointer; border-color: #99f6e4; background: #f0fdfa; color: #0f766e; }
+.slot.free:hover { border-color: var(--mantine-color-teal-5); background: #ccfbf1; transform: translateY(-1px); }
+.slot.booked { background: var(--mantine-color-gray-1); color: var(--mantine-color-gray-5); cursor: not-allowed; text-decoration: line-through; }
+.slot.closed { background: repeating-linear-gradient(-45deg, #fff7ed, #fff7ed 6px, #ffedd5 6px, #ffedd5 12px); color: #c2410c;
+  border-color: #fed7aa; cursor: not-allowed; }
+.slot.past { background: transparent; color: var(--mantine-color-gray-4); border-style: dashed; cursor: not-allowed; }
+.slot.selected { background: linear-gradient(135deg, #14b8a6, #0e7490); color: white; border-color: transparent;
+  box-shadow: 0 10px 20px -10px rgba(14, 116, 144, .9); }
+.legend-dot { width: 14px; height: 14px; border-radius: 5px; display: inline-block; border: 1px solid; }
+
+.success-hero { background: linear-gradient(135deg, var(--mantine-color-teal-6) 0%, #0b5e7a 60%, #183d6b 100%); color: white;
+  border-radius: 22px; padding: 22px; position: relative; overflow: hidden; }
+.success-hero::after { content: ''; position: absolute; inset-inline-end: -50px; top: -50px; width: 170px; height: 170px;
+  border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
